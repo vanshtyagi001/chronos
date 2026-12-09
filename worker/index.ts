@@ -8,6 +8,7 @@ import {
 import { rateLimitMiddleware } from "./middleware/rateLimit";
 import { timeRoutes } from "./routes/time";
 import { healthRoutes } from "./routes/health";
+import { docsRoutes } from "./routes/docs";
 
 export function createApp() {
   const app = new Hono<AppEnv>();
@@ -15,6 +16,8 @@ export function createApp() {
   app.use("/api/*", securityHeadersMiddleware);
   app.use("/api/*", apiCorsMiddleware);
   app.use("/api/*", rateLimitMiddleware);
+
+  app.route("/", docsRoutes);
 
   const v1 = new Hono<AppEnv>();
   v1.route("/", timeRoutes);

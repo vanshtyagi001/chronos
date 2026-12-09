@@ -217,13 +217,35 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
   return (
     <main className="mx-auto max-w-[1440px] px-4 pt-6 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <div className="border-b border-[#e5e7eb] pb-6 sm:pb-10">
-        <button
-          type="button"
-          onClick={onBackToClocks}
-          className="text-[14px] text-[#1863dc] underline underline-offset-4 hover:text-[#17171c]"
-        >
-          ← Back to World Clock
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onBackToClocks}
+            className="text-[14px] text-[#1863dc] underline underline-offset-4 hover:text-[#17171c]"
+          >
+            ← Back to World Clock
+          </button>
+
+          <div className="font-mono-tech flex items-center gap-3 text-[12px] text-[#75758a]">
+            <a
+              href="/docs.md"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-[#d9d9dd] underline-offset-4 hover:text-[#17171c]"
+            >
+              docs.md
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/openapi.json"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-[#d9d9dd] underline-offset-4 hover:text-[#17171c]"
+            >
+              openapi.json
+            </a>
+          </div>
+        </div>
 
         <div className="mt-4 flex flex-col gap-3 sm:mt-6 lg:flex-row lg:items-end lg:justify-between">
           <div>

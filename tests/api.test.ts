@@ -103,4 +103,21 @@ describe("Time API Gateway Integration", () => {
     const err = (await limited.json()) as { error: { code: string } };
     expect(err.error.code).toBe("RATE_LIMITED");
   });
+
+  it("serves machine-readable /llms.txt, /docs.md, and /openapi.json", async () => {
+    const llmsRes = await app.request("/llms.txt", { method: "GET" }, baseEnv);
+    expect(llmsRes.status).toBe(200);
+    expect(await llmsRes.text()).toContain("/api/v1/time");
+
+    const mdRes = await app.request("/docs.md", { method: "GET" }, baseEnv);
+    expect(mdRes.status).toBe(200);
+    expect(mdRes.headers.get("Content-Type")).toContain("text/markdown");
+    expect(await mdRes.text()).toContain("GET /api/v1/timezone");
+
+    const oaRes = await app.request("/openapi.json", { method: "GET" }, baseEnv);
+    expect(oaRes.status).toBe(200);
+    const oaJson = (await oaRes.json()) as { openapi: string; paths: Record<string, unknown> };
+    expect(oaJson.openapi).toBe("3.1.0");
+    expect(oaJson.paths).toHaveProperty("/api/v1/time");
+  });
 });
