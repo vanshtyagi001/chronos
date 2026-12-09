@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /docs
+Allow: /docs.md
+Allow: /openapi.json
+Allow: /llms.txt
+Disallow: /api/
+
+Sitemap: https://chronos.cocsher127.workers.dev/sitemap.xml

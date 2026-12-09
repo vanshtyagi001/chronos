@@ -109,8 +109,8 @@ export function ClockCard({
 
         {/* Desktop bottom metadata */}
         <div className="hidden flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-[#e5e7eb] pt-3.5 text-[13px] sm:flex">
-          <span className="text-[#616161]">{data.dateLabel}</span>
-          <span className="font-mono-tech text-[12px] tracking-[0.28px] text-[#75758a]">
+          <span suppressHydrationWarning className="text-[#616161]">{data.dateLabel}</span>
+          <span suppressHydrationWarning className="font-mono-tech text-[12px] tracking-[0.28px] text-[#75758a]">
             {data.abbreviation} · {data.utcOffsetLabel}
           </span>
         </div>
@@ -173,13 +173,14 @@ export function ClockCard({
             className="animate-chronos-enter flex items-baseline gap-2.5"
           >
             <time
+              suppressHydrationWarning
               dateTime={data.timeMain}
               className="font-display text-[34px] font-normal leading-none tracking-[-0.02em] text-[#212121] tabular-nums sm:text-[40px]"
             >
               {data.timeMain}
             </time>
             {data.dayPeriod && (
-              <span className="font-mono-tech text-[13px] font-medium tracking-[0.28px] text-[#75758a]">
+              <span suppressHydrationWarning className="font-mono-tech text-[13px] font-medium tracking-[0.28px] text-[#75758a]">
                 {data.dayPeriod}
               </span>
             )}
@@ -202,8 +203,8 @@ export function ClockCard({
 
       {/* Bottom Metadata */}
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-[#e5e7eb] pt-3.5 text-[13px]">
-        <span className="text-[#616161]">{data.dateLabel}</span>
-        <span className="font-mono-tech text-[12px] tracking-[0.28px] text-[#75758a]">
+        <span suppressHydrationWarning className="text-[#616161]">{data.dateLabel}</span>
+        <span suppressHydrationWarning className="font-mono-tech text-[12px] tracking-[0.28px] text-[#75758a]">
           {data.abbreviation} · {data.utcOffsetLabel}
         </span>
       </div>

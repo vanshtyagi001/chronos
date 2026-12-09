@@ -15,10 +15,17 @@ function getPageFromPath(pathname: string): ActivePage {
   return "home";
 }
 
-export function App() {
-  const [activePage, setActivePage] = useState<ActivePage>(() =>
-    typeof window !== "undefined" ? getPageFromPath(window.location.pathname) : "home"
-  );
+interface AppProps {
+  initialPage?: ActivePage;
+}
+
+export function App({ initialPage }: AppProps = {}) {
+  const [activePage, setActivePage] = useState<ActivePage>(() => {
+    if (initialPage) {
+      return initialPage;
+    }
+    return typeof window !== "undefined" ? getPageFromPath(window.location.pathname) : "home";
+  });
   const { preferences, setMode, setHour12, setShowSeconds } = usePreferences();
   const { nowMs, syncedWithServer, prefersReducedMotion } = useClockEngine(
     preferences.mode,

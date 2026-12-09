@@ -174,7 +174,7 @@ export function ClockSection({
             <span className="text-[14px] text-[#75758a]">{userLoc.city}</span>
           </div>
 
-          <p className="mt-1.5 font-mono-tech text-[12px] tracking-[0.28px] text-[#75758a]">
+          <p suppressHydrationWarning className="mt-1.5 font-mono-tech text-[12px] tracking-[0.28px] text-[#75758a]">
             {userTime.dateLabel} · {userTime.abbreviation} · {userTime.utcOffsetLabel}
           </p>
         </div>
@@ -190,13 +190,14 @@ export function ClockSection({
               className="animate-chronos-enter flex items-baseline gap-2"
             >
               <time
+                suppressHydrationWarning
                 dateTime={userTime.timeMain}
                 className="font-display text-[34px] font-normal leading-none tracking-[-0.02em] text-[#212121] tabular-nums sm:text-[40px]"
               >
                 {userTime.timeMain}
               </time>
               {userTime.dayPeriod && (
-                <span className="font-mono-tech text-[13px] font-medium tracking-[0.28px] text-[#75758a]">
+                <span suppressHydrationWarning className="font-mono-tech text-[13px] font-medium tracking-[0.28px] text-[#75758a]">
                   {userTime.dayPeriod}
                 </span>
               )}

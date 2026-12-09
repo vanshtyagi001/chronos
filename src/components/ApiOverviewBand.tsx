@@ -107,7 +107,7 @@ export function ApiOverviewBand({ onOpenDocs }: ApiOverviewBandProps) {
                 </span>
               </div>
 
-              <pre className="font-mono-tech mt-4 overflow-x-auto text-[13px] leading-[1.65] text-[#eeece7]">
+              <pre suppressHydrationWarning className="font-mono-tech mt-4 overflow-x-auto text-[13px] leading-[1.65] text-[#eeece7]">
                 {JSON.stringify(displayPayload, null, 2)}
               </pre>
 
