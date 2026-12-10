@@ -40,7 +40,7 @@ export function ApiOverviewBand({ onOpenDocs }: ApiOverviewBandProps) {
 
   return (
     <section id="api-overview" className="mx-auto max-w-[1440px] px-4 pb-14 sm:px-6 sm:pb-20">
-      <div className="rounded-[16px] bg-[#003c33] px-5 py-10 text-white sm:rounded-[22px] sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+      <div className="rounded-[16px] bg-[#003c33] px-5 py-10 text-white sm:rounded-[22px] sm:px-10 sm:py-16 lg:px-12 lg:py-20 dark:border dark:border-white/10">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
           <div className="min-w-0 lg:col-span-6">

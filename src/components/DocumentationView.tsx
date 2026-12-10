@@ -216,22 +216,22 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 pt-6 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
-      <div className="border-b border-[#e5e7eb] pb-6 sm:pb-10">
+      <div className="border-b border-[#e5e7eb] pb-6 sm:pb-10 dark:border-[#2a2a32]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToClocks}
-            className="text-[14px] text-[#1863dc] underline underline-offset-4 hover:text-[#17171c]"
+            className="text-[14px] text-[#1863dc] underline underline-offset-4 hover:text-[#17171c] dark:text-[#60a5fa] dark:hover:text-[#f5f5f4]"
           >
             ← Back to World Clock
           </button>
 
-          <div className="font-mono-tech flex items-center gap-3 text-[12px] text-[#75758a]">
+          <div className="font-mono-tech flex items-center gap-3 text-[12px] text-[#75758a] dark:text-[#a1a1aa]">
             <a
               href="/docs.md"
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-[#d9d9dd] underline-offset-4 hover:text-[#17171c]"
+              className="underline decoration-[#d9d9dd] underline-offset-4 hover:text-[#17171c] dark:decoration-[#2a2a32] dark:hover:text-[#f5f5f4]"
             >
               docs.md
             </a>
@@ -240,7 +240,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               href="/openapi.json"
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-[#d9d9dd] underline-offset-4 hover:text-[#17171c]"
+              className="underline decoration-[#d9d9dd] underline-offset-4 hover:text-[#17171c] dark:decoration-[#2a2a32] dark:hover:text-[#f5f5f4]"
             >
               openapi.json
             </a>
@@ -249,14 +249,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
 
         <div className="mt-4 flex flex-col gap-3 sm:mt-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a] sm:text-[12px]">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a] sm:text-[12px] dark:text-[#a1a1aa]">
               API v1 · Public HTTPS Reference
             </span>
-            <h1 className="font-display mt-1.5 text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-[#212121] sm:mt-2 sm:text-[46px] lg:text-[52px]">
+            <h1 className="font-display mt-1.5 text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-[#212121] sm:mt-2 sm:text-[46px] lg:text-[52px] dark:text-[#f5f5f4]">
               Time API Gateway
             </h1>
           </div>
-          <p className="max-w-[460px] text-[14px] leading-[1.55] text-[#616161] sm:text-[15px]">
+          <p className="max-w-[460px] text-[14px] leading-[1.55] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
             Retrieve authoritative server UTC, convert IANA time zones, and detect caller
             country without trusting local OS clocks.
           </p>
@@ -266,7 +266,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
       {/* Sticky Mobile / Tablet Section Jump Bar */}
       <nav
         aria-label="Documentation sections mobile"
-        className="sticky top-[64px] z-20 -mx-4 flex gap-2 overflow-x-auto border-b border-[#e5e7eb] bg-white/95 px-4 py-2.5 backdrop-blur-[2px] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
+        className="sticky top-[64px] z-20 -mx-4 flex gap-2 overflow-x-auto border-b border-[#e5e7eb] bg-white/95 px-4 py-2.5 backdrop-blur-[2px] [scrollbar-width:none] lg:hidden dark:border-[#2a2a32] dark:bg-[#111115]/95 [&::-webkit-scrollbar]:hidden"
       >
         {DOC_SECTIONS.map((section) => {
           const isActive = activeSectionId === section.id;
@@ -277,8 +277,8 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               onClick={() => setActiveSectionId(section.id)}
               className={`shrink-0 rounded-[32px] border px-3 py-1 text-[12px] transition-colors duration-150 ${
                 isActive
-                  ? "border-[#17171c] bg-[#17171c] font-medium text-white"
-                  : "border-[#d9d9dd] bg-white text-[#616161]"
+                  ? "border-[#17171c] bg-[#17171c] font-medium text-white dark:border-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#17171c]"
+                  : "border-[#d9d9dd] bg-white text-[#616161] dark:border-[#2a2a32] dark:bg-[#17171c] dark:text-[#a1a1aa]"
               }`}
             >
               {section.label}
@@ -291,7 +291,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
         {/* Desktop Sticky Sidebar */}
         <aside className="hidden lg:col-span-3 lg:block">
           <nav aria-label="Documentation sections" className="sticky top-24 space-y-1.5 text-[14px]">
-            <p className="font-mono-tech mb-3 pl-3 text-[11px] uppercase tracking-[0.28px] text-[#93939f]">
+            <p className="font-mono-tech mb-3 pl-3 text-[11px] uppercase tracking-[0.28px] text-[#93939f] dark:text-[#71717a]">
               Endpoints
             </p>
             {DOC_SECTIONS.filter((s) => s.group === "endpoints").map((section) => {
@@ -304,15 +304,15 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
                   aria-current={isActive ? "location" : undefined}
                   className={`block border-l-2 py-1 pl-3 transition-colors ${
                     isActive
-                      ? "border-[#003c33] font-medium text-[#17171c]"
-                      : "border-transparent text-[#616161] hover:border-[#d9d9dd] hover:text-[#17171c]"
+                      ? "border-[#003c33] font-medium text-[#17171c] dark:border-[#f5f5f4] dark:text-[#f5f5f4]"
+                      : "border-transparent text-[#616161] hover:border-[#d9d9dd] hover:text-[#17171c] dark:text-[#a1a1aa] dark:hover:border-[#3f3f4a] dark:hover:text-[#f5f5f4]"
                   }`}
                 >
                   {section.fullLabel}
                 </a>
               );
             })}
-            <div className="my-4 border-t border-[#e5e7eb]" />
+            <div className="my-4 border-t border-[#e5e7eb] dark:border-[#2a2a32]" />
             {DOC_SECTIONS.filter((s) => s.group === "guides").map((section) => {
               const isActive = activeSectionId === section.id;
               return (
@@ -323,8 +323,8 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
                   aria-current={isActive ? "location" : undefined}
                   className={`block border-l-2 py-1 pl-3 transition-colors ${
                     isActive
-                      ? "border-[#003c33] font-medium text-[#17171c]"
-                      : "border-transparent text-[#616161] hover:border-[#d9d9dd] hover:text-[#17171c]"
+                      ? "border-[#003c33] font-medium text-[#17171c] dark:border-[#f5f5f4] dark:text-[#f5f5f4]"
+                      : "border-transparent text-[#616161] hover:border-[#d9d9dd] hover:text-[#17171c] dark:text-[#a1a1aa] dark:hover:border-[#3f3f4a] dark:hover:text-[#f5f5f4]"
                   }`}
                 >
                   {section.fullLabel}
@@ -335,21 +335,21 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
         </aside>
 
         {/* Flat Rule-Separated Content */}
-        <div className="min-w-0 divide-y divide-[#e5e7eb] lg:col-span-9">
+        <div className="min-w-0 divide-y divide-[#e5e7eb] lg:col-span-9 dark:divide-[#2a2a32]">
           {/* Endpoint 1 */}
           <section id="ep-time" className="scroll-mt-32 pb-8 sm:pb-10 lg:scroll-mt-24">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33]">
+              <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px]">
+              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px] dark:text-[#f5f5f4]">
                 /api/v1/time
               </code>
             </div>
-            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px]">
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Returns authoritative server UTC in milliseconds, Unix seconds, and ISO-8601.
             </p>
-            <pre className="font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-4 sm:text-[13px]">
+            <pre className="font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-4 sm:text-[13px] dark:border dark:border-[#2a2a32]">
 {`{
   "success": true,
   "timestamp": 1796820000000,
@@ -363,18 +363,18 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
           {/* Endpoint 2 */}
           <section id="ep-timezone" className="scroll-mt-32 py-8 sm:py-10 lg:scroll-mt-24">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="font-mono-tech shrink-0 rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33]">
+              <span className="font-mono-tech shrink-0 rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech break-all text-[13px] text-[#212121] sm:break-normal sm:text-[15px]">
+              <code className="font-mono-tech break-all text-[13px] text-[#212121] sm:break-normal sm:text-[15px] dark:text-[#f5f5f4]">
                 /api/v1/timezone?tz=Asia/Kolkata
               </code>
             </div>
-            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px]">
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Converts server UTC into any supported IANA timezone with DST state and numeric UTC
               offset. Invalid timezones return <code className="font-mono-tech">400 INVALID_TIMEZONE</code>.
             </p>
-            <pre className="font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-4 sm:text-[13px]">
+            <pre className="font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-4 sm:text-[13px] dark:border dark:border-[#2a2a32]">
 {`{
   "success": true,
   "utc_timestamp": 1796820000000,
@@ -393,18 +393,18 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
           {/* Endpoint 3: Location */}
           <section id="ep-location" className="scroll-mt-32 py-8 sm:py-10 lg:scroll-mt-24">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33]">
+              <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px]">
+              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px] dark:text-[#f5f5f4]">
                 /api/v1/location
               </code>
             </div>
-            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px]">
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Detects the caller&apos;s country, city, and IANA timezone from Cloudflare edge
               metadata and returns local time in that country.
             </p>
-            <pre className="font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-4 sm:text-[13px]">
+            <pre className="font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-4 sm:text-[13px] dark:border dark:border-[#2a2a32]">
 {`{
   "success": true,
   "detected": true,
@@ -421,14 +421,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
           {/* Endpoint 4: Health */}
           <section id="ep-health" className="scroll-mt-32 py-8 sm:py-10 lg:scroll-mt-24">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33]">
+              <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px]">
+              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px] dark:text-[#f5f5f4]">
                 /api/v1/health
               </code>
             </div>
-            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px]">
+            <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Returns operational status (<code className="font-mono-tech">ok</code>), current UTC
               timestamp, and API version.
             </p>
@@ -436,14 +436,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
 
           {/* Security & Accuracy Notes */}
           <section id="usage-notes" className="scroll-mt-32 py-8 sm:py-10 lg:scroll-mt-24">
-            <div className="rounded-[8px] bg-[#eeece7]/55 p-5 sm:p-6">
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a]">
+            <div className="rounded-[8px] bg-[#eeece7]/55 p-5 sm:p-6 dark:border dark:border-[#2a2a32] dark:bg-[#17171c]">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a] dark:text-[#a1a1aa]">
                 Security &amp; Accuracy
               </span>
-              <h2 className="mt-1.5 text-[20px] font-normal text-[#212121] sm:text-[24px]">
+              <h2 className="mt-1.5 text-[20px] font-normal text-[#212121] sm:text-[24px] dark:text-[#f5f5f4]">
                 Using This Gateway in Subscription Software
               </h2>
-              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px]">
+              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
                 Compare expiry timestamps in UTC against{" "}
                 <code className="font-mono-tech">GET /api/v1/time</code> over HTTPS rather than
                 trusting the local OS clock. Responses enforce{" "}
@@ -457,10 +457,10 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
           <section id="integration" className="scroll-mt-32 pt-8 sm:pt-10 lg:scroll-mt-24">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a]">
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a] dark:text-[#a1a1aa]">
                   Client Integration
                 </span>
-                <h2 className="mt-1 text-[20px] font-normal text-[#212121] sm:text-[24px]">
+                <h2 className="mt-1 text-[20px] font-normal text-[#212121] sm:text-[24px] dark:text-[#f5f5f4]">
                   Code Examples
                 </h2>
               </div>
@@ -468,7 +468,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               <button
                 type="button"
                 onClick={() => handleCopy(INTEGRATION_EXAMPLES[lang].code)}
-                className="self-start rounded-[32px] border border-[#d9d9dd] px-3.5 py-1.5 text-[13px] text-[#212121] transition-colors duration-200 hover:border-[#17171c] sm:self-auto"
+                className="self-start rounded-[32px] border border-[#d9d9dd] px-3.5 py-1.5 text-[13px] text-[#212121] transition-colors duration-200 hover:border-[#17171c] sm:self-auto dark:border-[#2a2a32] dark:text-[#f5f5f4] dark:hover:border-[#f5f5f4]"
               >
                 {copied ? "Copied" : "Copy"}
               </button>
@@ -478,7 +478,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               ref={tabListRef}
               role="tablist"
               aria-label="Client language examples"
-              className="relative mt-4 flex flex-wrap gap-1.5 rounded-[16px] border border-[#d9d9dd] bg-[#eeece7]/60 p-1 sm:inline-flex sm:rounded-[32px]"
+              className="relative mt-4 flex flex-wrap gap-1.5 rounded-[16px] border border-[#d9d9dd] bg-[#eeece7]/60 p-1 sm:inline-flex sm:rounded-[32px] dark:border-[#2a2a32] dark:bg-[#17171c]"
             >
               {pillStyle.ready && (
                 <span
@@ -488,7 +488,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
                     height: `${pillStyle.height}px`,
                     transform: `translate3d(${pillStyle.left}px, ${pillStyle.top}px, 0)`,
                   }}
-                  className="pointer-events-none absolute top-0 left-0 rounded-[32px] bg-[#17171c] transition-[transform,width,height] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="pointer-events-none absolute top-0 left-0 rounded-[32px] bg-[#17171c] transition-[transform,width,height] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-[#f5f5f4]"
                 />
               )}
               {(Object.keys(INTEGRATION_EXAMPLES) as IntegrationLang[]).map((key) => {
@@ -505,8 +505,8 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
                     onClick={() => setLang(key)}
                     className={`relative z-10 rounded-[32px] px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-200 sm:px-3.5 sm:text-[13px] ${
                       isActive
-                        ? "text-white"
-                        : "text-[#616161] hover:text-[#212121]"
+                        ? "text-white dark:text-[#17171c]"
+                        : "text-[#616161] hover:text-[#212121] dark:text-[#a1a1aa] dark:hover:text-[#f5f5f4]"
                     }`}
                   >
                     {INTEGRATION_EXAMPLES[key].label}
@@ -517,7 +517,7 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
 
             <pre
               key={lang}
-              className="animate-chronos-enter font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-5 sm:text-[12.5px] sm:leading-[1.65]"
+              className="animate-chronos-enter font-mono-tech mt-4 max-w-full overflow-x-auto rounded-[8px] bg-[#17171c] p-3.5 text-[12px] leading-[1.6] text-[#eeece7] sm:p-5 sm:text-[12.5px] sm:leading-[1.65] dark:border dark:border-[#2a2a32]"
             >
               {INTEGRATION_EXAMPLES[lang].code}
             </pre>

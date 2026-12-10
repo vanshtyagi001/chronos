@@ -6,7 +6,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-[#17171c] text-white">
+    <footer className="border-t border-transparent bg-[#17171c] text-white dark:border-[#2a2a32]">
       <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start md:gap-10">
           {/* Brand */}

@@ -6,6 +6,7 @@ import { DocumentationView } from "./components/DocumentationView";
 import { Footer } from "./components/Footer";
 import { usePreferences } from "./hooks/usePreferences";
 import { useClockEngine } from "./hooks/useClockEngine";
+import { useTheme } from "./hooks/useTheme";
 
 function getPageFromPath(pathname: string): ActivePage {
   const normalized = pathname.replace(/\/+$/, "") || "/";
@@ -31,6 +32,7 @@ export function App({ initialPage }: AppProps = {}) {
     preferences.mode,
     preferences.showSeconds
   );
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onPopState = () => {
@@ -61,8 +63,13 @@ export function App({ initialPage }: AppProps = {}) {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#212121]">
-      <Header activePage={activePage} onNavigate={handleNavigate} />
+    <div className="flex min-h-screen flex-col bg-white text-[#212121] transition-colors duration-200 dark:bg-[#111115] dark:text-[#f5f5f4]">
+      <Header
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <div key={activePage} className="animate-chronos-enter flex-1">
         {activePage === "home" ? (

@@ -46,8 +46,11 @@ export function AnalogClock({
           cx="80"
           cy="80"
           r="75"
-          fill="#ffffff"
-          stroke={isPrimary ? "#17171c" : "#d9d9dd"}
+          className={
+            isPrimary
+              ? "fill-white stroke-[#17171c] dark:fill-[#17171c] dark:stroke-[#f5f5f4]"
+              : "fill-white stroke-[#d9d9dd] dark:fill-[#17171c] dark:stroke-[#2e2e38]"
+          }
           strokeWidth="1.25"
         />
 
@@ -61,7 +64,11 @@ export function AnalogClock({
               y1={isQuarter ? "10" : "12"}
               x2="80"
               y2={isQuarter ? "18" : "16"}
-              stroke={isQuarter ? "#212121" : "#93939f"}
+              className={
+                isQuarter
+                  ? "stroke-[#212121] dark:stroke-[#e4e4e7]"
+                  : "stroke-[#93939f] dark:stroke-[#52525b]"
+              }
               strokeWidth={isQuarter ? "1.5" : "1"}
               strokeLinecap="round"
               transform={`rotate(${tick * 30} 80 80)`}
@@ -75,7 +82,7 @@ export function AnalogClock({
           y1="80"
           x2="80"
           y2="42"
-          stroke="#17171c"
+          className="stroke-[#17171c] dark:stroke-[#f5f5f4]"
           strokeWidth="2.25"
           strokeLinecap="round"
           transform={`rotate(${hourAngle} 80 80)`}
@@ -87,7 +94,7 @@ export function AnalogClock({
           y1="80"
           x2="80"
           y2="25"
-          stroke="#212121"
+          className="stroke-[#212121] dark:stroke-[#d4d4d8]"
           strokeWidth="1.5"
           strokeLinecap="round"
           transform={`rotate(${minuteAngle} 80 80)`}
@@ -112,7 +119,7 @@ export function AnalogClock({
         </g>
 
         {/* Center pivot */}
-        <circle cx="80" cy="80" r="2.75" fill="#17171c" />
+        <circle cx="80" cy="80" r="2.75" className="fill-[#17171c] dark:fill-[#f5f5f4]" />
         <circle
           cx="80"
           cy="80"
