@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type ClockDisplayMode = "digital" | "analog";
 
@@ -34,11 +34,18 @@ function readStoredPreferences(): ClockPreferences {
 }
 
 export function usePreferences() {
-  const [preferences, setPreferences] = useState<ClockPreferences>(() =>
-    typeof window !== "undefined" ? readStoredPreferences() : DEFAULT_PREFERENCES
-  );
+  const [preferences, setPreferences] = useState<ClockPreferences>(DEFAULT_PREFERENCES);
+  const hydratedRef = useRef(false);
 
   useEffect(() => {
+    setPreferences(readStoredPreferences());
+    hydratedRef.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) {
+      return;
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
     } catch {

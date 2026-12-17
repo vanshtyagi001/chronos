@@ -9,7 +9,7 @@ import { useClockEngine } from "./hooks/useClockEngine";
 import { useTheme } from "./hooks/useTheme";
 
 function getPageFromPath(pathname: string): ActivePage {
-  const normalized = pathname.replace(/\/+$/, "") || "/";
+  const normalized = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   if (normalized === "/docs" || normalized === "/documentation") {
     return "docs";
   }

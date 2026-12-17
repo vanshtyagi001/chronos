@@ -1,4 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  buildDocsMarkdown,
+  DEFAULT_CHRONOS_BASE_URL,
+} from "@shared/docsMarkdown";
 
 interface DocumentationViewProps {
   onBackToClocks: () => void;
@@ -22,7 +26,7 @@ const INTEGRATION_EXAMPLES: Record<
   js: {
     label: "JavaScript",
     code: `// Fetch authoritative UTC time to check subscription expiry
-const res = await fetch("https://your-gateway.workers.dev/api/v1/time", {
+const res = await fetch("https://chronos.cocsher127.workers.dev/api/v1/time", {
   cache: "no-store",
 });
 if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
@@ -37,7 +41,7 @@ const isActive = serverUtcMs < expiresAtMs;`,
 import urllib.request
 from datetime import datetime, timezone
 
-with urllib.request.urlopen("https://your-gateway.workers.dev/api/v1/time", timeout=5) as res:
+with urllib.request.urlopen("https://chronos.cocsher127.workers.dev/api/v1/time", timeout=5) as res:
     data = json.loads(res.read().decode("utf-8"))
 
 server_utc = datetime.fromisoformat(data["iso"].replace("Z", "+00:00"))
@@ -55,7 +59,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class TimeSyncClient {
-  private static final String URL = "https://your-gateway.workers.dev/api/v1/time";
+  private static final String URL = "https://chronos.cocsher127.workers.dev/api/v1/time";
   private static final Pattern ISO = Pattern.compile("\\"iso\\":\\"([^\\"]+)\\"");
 
   public static Instant fetchUtc() throws Exception {
@@ -88,7 +92,7 @@ type timeResp struct {
 }
 
 func isSubscriptionActive(expiresAt time.Time) (bool, error) {
-	resp, err := http.Get("https://your-gateway.workers.dev/api/v1/time")
+	resp, err := http.Get("https://chronos.cocsher127.workers.dev/api/v1/time")
 	if err != nil {
 		return false, err
 	}
@@ -113,7 +117,7 @@ record TimePayload(long timestamp, string iso);
 
 using var http = new HttpClient();
 var data = await http.GetFromJsonAsync<TimePayload>(
-    "https://your-gateway.workers.dev/api/v1/time");
+    "https://chronos.cocsher127.workers.dev/api/v1/time");
 
 var serverNow = DateTimeOffset.FromUnixTimeMilliseconds(data!.timestamp);
 var expiresAt = DateTimeOffset.Parse("2026-12-31T23:59:59Z");
@@ -122,13 +126,15 @@ bool isActive = serverNow < expiresAt;`,
   curl: {
     label: "cURL",
     code: `curl -sS -H "Accept: application/json" \\
-  "https://your-gateway.workers.dev/api/v1/time"`,
+  "https://chronos.cocsher127.workers.dev/api/v1/time"`,
   },
 };
 
 export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
   const [lang, setLang] = useState<IntegrationLang>("js");
   const [copied, setCopied] = useState(false);
+  const [copiedAi, setCopiedAi] = useState(false);
+  const [copiedBaseUrl, setCopiedBaseUrl] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string>("ep-time");
   const tabListRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Partial<Record<IntegrationLang, HTMLButtonElement | null>>>({});
@@ -214,6 +220,42 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
     }
   };
 
+  const getOrigin = () =>
+    typeof window !== "undefined" ? window.location.origin : DEFAULT_CHRONOS_BASE_URL;
+
+  const handleCopyForAi = async () => {
+    try {
+      await navigator.clipboard.writeText(buildDocsMarkdown(getOrigin()));
+      setCopiedAi(true);
+      window.setTimeout(() => setCopiedAi(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleCopyBaseUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(DEFAULT_CHRONOS_BASE_URL);
+      setCopiedBaseUrl(true);
+      window.setTimeout(() => setCopiedBaseUrl(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleDownloadMarkdown = () => {
+    const markdown = buildDocsMarkdown(getOrigin());
+    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "chronos-api-docs.md";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <main className="mx-auto max-w-[1440px] px-4 pt-6 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
       <div className="border-b border-[#e5e7eb] pb-6 sm:pb-10 dark:border-[#2a2a32]">
@@ -255,11 +297,62 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
             <h1 className="font-display mt-1.5 text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-[#212121] sm:mt-2 sm:text-[46px] lg:text-[52px] dark:text-[#f5f5f4]">
               Time API Gateway
             </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="font-mono-tech text-[11px] uppercase tracking-[0.28px] text-[#75758a] dark:text-[#a1a1aa]">
+                Base URL
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyBaseUrl}
+                title="Copy Base URL"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-[6px] border border-[#d9d9dd] bg-[#eeece7]/50 px-2.5 py-1 text-[12px] text-[#212121] transition-colors hover:border-[#17171c] dark:border-[#2a2a32] dark:bg-[#17171c] dark:text-[#f5f5f4] dark:hover:border-[#f5f5f4]"
+              >
+                <span>{DEFAULT_CHRONOS_BASE_URL}</span>
+                <span className="text-[11px] text-[#75758a] dark:text-[#a1a1aa]">
+                  {copiedBaseUrl ? "Copied" : "Copy"}
+                </span>
+              </button>
+            </div>
           </div>
-          <p className="max-w-[460px] text-[14px] leading-[1.55] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
-            Retrieve authoritative server UTC, convert IANA time zones, and detect caller
-            country without trusting local OS clocks.
-          </p>
+          <div className="flex flex-col gap-4 lg:items-end">
+            <p className="max-w-[460px] text-[14px] leading-[1.55] text-[#616161] sm:text-[15px] lg:text-right dark:text-[#a1a1aa]">
+              Retrieve authoritative server UTC, convert IANA time zones, and detect caller
+              country without trusting local OS clocks.
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopyForAi}
+                className="inline-flex items-center gap-2 rounded-[32px] bg-[#17171c] px-4 py-2 text-[13px] font-medium text-white transition-colors duration-200 hover:bg-[#2a2a32] dark:bg-[#f5f5f4] dark:text-[#17171c] dark:hover:bg-[#e4e4e7]"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+                  <path
+                    d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                  />
+                </svg>
+                <span>{copiedAi ? "Copied for AI" : "Copy for AI"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadMarkdown}
+                className="inline-flex items-center gap-2 rounded-[32px] border border-[#d9d9dd] bg-white px-4 py-2 text-[13px] font-medium text-[#212121] transition-colors duration-200 hover:border-[#17171c] dark:border-[#2a2a32] dark:bg-[#17171c] dark:text-[#f5f5f4] dark:hover:border-[#f5f5f4]"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M8 2.5v7.5m0 0-3-3m3 3 3-3M2.5 12.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>Download .md</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -342,9 +435,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px] dark:text-[#f5f5f4]">
+              <a
+                href={`${DEFAULT_CHRONOS_BASE_URL}/api/v1/time`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono-tech text-[14px] text-[#212121] underline decoration-[#d9d9dd] underline-offset-4 hover:decoration-[#17171c] sm:text-[15px] dark:text-[#f5f5f4] dark:decoration-[#2a2a32] dark:hover:decoration-[#f5f5f4]"
+              >
                 /api/v1/time
-              </code>
+              </a>
             </div>
             <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Returns authoritative server UTC in milliseconds, Unix seconds, and ISO-8601.
@@ -366,9 +464,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               <span className="font-mono-tech shrink-0 rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech break-all text-[13px] text-[#212121] sm:break-normal sm:text-[15px] dark:text-[#f5f5f4]">
+              <a
+                href={`${DEFAULT_CHRONOS_BASE_URL}/api/v1/timezone?tz=Asia/Kolkata`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono-tech break-all text-[13px] text-[#212121] underline decoration-[#d9d9dd] underline-offset-4 hover:decoration-[#17171c] sm:break-normal sm:text-[15px] dark:text-[#f5f5f4] dark:decoration-[#2a2a32] dark:hover:decoration-[#f5f5f4]"
+              >
                 /api/v1/timezone?tz=Asia/Kolkata
-              </code>
+              </a>
             </div>
             <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Converts server UTC into any supported IANA timezone with DST state and numeric UTC
@@ -396,9 +499,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px] dark:text-[#f5f5f4]">
+              <a
+                href={`${DEFAULT_CHRONOS_BASE_URL}/api/v1/location`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono-tech text-[14px] text-[#212121] underline decoration-[#d9d9dd] underline-offset-4 hover:decoration-[#17171c] sm:text-[15px] dark:text-[#f5f5f4] dark:decoration-[#2a2a32] dark:hover:decoration-[#f5f5f4]"
+              >
                 /api/v1/location
-              </code>
+              </a>
             </div>
             <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Detects the caller&apos;s country, city, and IANA timezone from Cloudflare edge
@@ -424,9 +532,14 @@ export function DocumentationView({ onBackToClocks }: DocumentationViewProps) {
               <span className="font-mono-tech rounded-[4px] bg-[#edfce9] px-2 py-0.5 text-[11px] font-medium text-[#003c33] dark:bg-[#003c33]/70 dark:text-[#a7f3d0]">
                 GET
               </span>
-              <code className="font-mono-tech text-[14px] text-[#212121] sm:text-[15px] dark:text-[#f5f5f4]">
+              <a
+                href={`${DEFAULT_CHRONOS_BASE_URL}/api/v1/health`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono-tech text-[14px] text-[#212121] underline decoration-[#d9d9dd] underline-offset-4 hover:decoration-[#17171c] sm:text-[15px] dark:text-[#f5f5f4] dark:decoration-[#2a2a32] dark:hover:decoration-[#f5f5f4]"
+              >
                 /api/v1/health
-              </code>
+              </a>
             </div>
             <p className="mt-2.5 text-[14px] leading-[1.6] text-[#616161] sm:text-[15px] dark:text-[#a1a1aa]">
               Returns operational status (<code className="font-mono-tech">ok</code>), current UTC

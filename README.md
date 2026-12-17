@@ -2,11 +2,19 @@
 
 A minimal **World Clock** and **Authoritative Date & Time API Gateway** built for Cloudflare Workers and Workers Static Assets.
 
+## Live Deployment
+
+- **App**: https://chronos.cocsher127.workers.dev/
+- **API Docs**: https://chronos.cocsher127.workers.dev/docs
+- **Markdown Spec**: https://chronos.cocsher127.workers.dev/docs.md
+- **OpenAPI 3.1**: https://chronos.cocsher127.workers.dev/openapi.json
+- **LLM Index**: https://chronos.cocsher127.workers.dev/llms.txt
+
 ## Overview
 
 Chronos provides two independent capabilities from a single Cloudflare Worker deployment:
 
-1. **World Clock Interface**: A clean, responsive React interface displaying the user's detected local location alongside six synchronized IANA time zones (`Asia/Kolkata`, `Europe/London`, `America/New_York`, `America/Los_Angeles`, `Asia/Dubai`, and `Asia/Tokyo`) in both digital and analog modes.
+1. **World Clock Interface**: A clean, responsive React interface displaying the user's detected local location alongside six synchronized IANA time zones (`Asia/Kolkata`, `Europe/London`, `America/New_York`, `America/Los_Angeles`, `Asia/Dubai`, and `Asia/Tokyo`) in both digital and analog modes, with light and dark themes.
 2. **Time API Gateway**: Versioned REST endpoints (`GET /api/v1/time`, `GET /api/v1/timezone`, `GET /api/v1/location`, `GET /api/v1/health`) delivering dynamic server-side UTC time, IANA timezone conversions, and edge geolocation metadata without relying on client system clocks.
 
 ## Stack
@@ -17,6 +25,8 @@ Chronos provides two independent capabilities from a single Cloudflare Worker de
 - **Testing**: Vitest
 
 ## API Endpoints
+
+Base URL: `https://chronos.cocsher127.workers.dev`
 
 | Method | Path | Description |
 |---|---|---|
@@ -30,10 +40,11 @@ All `/api/v1/*` responses include `Cache-Control: no-store, no-cache, must-reval
 ## Project Structure
 
 ```text
-├── public/          # Static logo and vector favicon
-├── shared/          # Shared TypeScript API response contracts
+├── public/          # Static logo, vector favicon, robots.txt, sitemap.xml
+├── scripts/         # Build-time pre-rendering for /, /docs, /documentation
+├── shared/          # Shared TypeScript API contracts & Markdown docs builder
 ├── src/             # React + Vite + Tailwind frontend
-├── worker/          # Hono API gateway and timezone services
+├── worker/          # Hono API gateway, timezone services, and doc routes
 ├── tests/           # Unit and API integration tests
 ├── wrangler.toml    # Cloudflare Workers & Static Assets config
 └── package.json

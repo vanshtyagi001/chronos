@@ -25,6 +25,13 @@ const KNOWN_COUNTRIES: Record<string, string> = {
   "America/Toronto": "Canada",
 };
 
+const SSR_DEFAULT_LOCATION: DetectedLocation = {
+  city: "UTC",
+  country: "Coordinated Universal Time",
+  timeZone: "UTC",
+  source: "browser-timezone",
+};
+
 function getBrowserFallbackLocation(): DetectedLocation {
   let timeZone = "UTC";
   try {
@@ -44,7 +51,7 @@ function getBrowserFallbackLocation(): DetectedLocation {
 }
 
 export function useUserLocation() {
-  const [location, setLocation] = useState<DetectedLocation>(() => getBrowserFallbackLocation());
+  const [location, setLocation] = useState<DetectedLocation>(SSR_DEFAULT_LOCATION);
   const [refreshing, setRefreshing] = useState(false);
 
   const fetchLocation = useCallback(async () => {
@@ -72,6 +79,7 @@ export function useUserLocation() {
   }, []);
 
   useEffect(() => {
+    setLocation(getBrowserFallbackLocation());
     fetchLocation();
   }, [fetchLocation]);
 
